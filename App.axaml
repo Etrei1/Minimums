@@ -1,0 +1,43 @@
+<Application xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Minimum.App" RequestedThemeVariant="Dark">
+  <Application.Styles>
+    <FluentTheme>
+      <FluentTheme.Palettes><ColorPaletteResources x:Key="Dark" Accent="#83DEAB" /></FluentTheme.Palettes>
+    </FluentTheme>
+    <Style Selector="Window">
+      <Setter Property="Background" Value="#101512"/><Setter Property="Foreground" Value="#EDF2EC"/>
+      <Setter Property="FontFamily" Value="Segoe UI, sans-serif"/><Setter Property="FontSize" Value="14"/>
+    </Style>
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="#19211D"/><Setter Property="BorderBrush" Value="#313D35"/>
+      <Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="18"/>
+    </Style>
+    <Style Selector="TextBlock.heading">
+      <Setter Property="FontSize" Value="20"/><Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="TextBlock.label">
+      <Setter Property="Foreground" Value="#BFCEC4"/><Setter Property="FontSize" Value="13"/>
+    </Style>
+    <Style Selector="TextBlock.mono">
+      <Setter Property="FontFamily" Value="Cascadia Mono, Consolas, monospace"/>
+    </Style>
+    <Style Selector="TextBox">
+      <Setter Property="Background" Value="#121A16"/><Setter Property="BorderBrush" Value="#435349"/>
+      <Setter Property="CornerRadius" Value="8"/><Setter Property="Padding" Value="12,9"/>
+      <Setter Property="FontFamily" Value="Cascadia Mono, Consolas, monospace"/>
+      <Setter Property="FontSize" Value="15"/><Setter Property="MinHeight" Value="42"/>
+    </Style>
+    <Style Selector="TextBox.invalid"><Setter Property="BorderBrush" Value="#FFAA99"/></Style>
+    <Style Selector="Button.run">
+      <Setter Property="CornerRadius" Value="22"/><Setter Property="Background" Value="#97E6AD"/>
+      <Setter Property="Foreground" Value="#0B2C17"/><Setter Property="Height" Value="44"/>
+      <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="HorizontalContentAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Button.run:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#B2F4C4"/><Setter Property="Foreground" Value="#0B2C17"/>
+    </Style>
+    <Style Selector="Button.run:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="#78C790"/><Setter Property="Foreground" Value="#0B2C17"/>
+    </Style>
+  </Application.Styles>
+</Application>

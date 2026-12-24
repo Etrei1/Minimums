@@ -1,0 +1,73 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Minimum" x:Class="Minimum.MainWindow" Title="Поиск минимума"
+        Width="1140" Height="754" MinWidth="820" MinHeight="540" WindowStartupLocation="CenterScreen">
+  <Grid RowDefinitions="Auto,*" Margin="28,20,28,24" RowSpacing="20">
+    <Grid Grid.Row="1" ColumnDefinitions="320,*" ColumnSpacing="16">
+      <Border Classes="card">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="22,20" Spacing="14">
+            <TextBlock Classes="heading" Text="Параметры" Margin="0,0,0,3"/>
+            <StackPanel Spacing="5">
+              <TextBlock Classes="label" Text="Функция f(x)"/>
+              <TextBox Name="FormulaInput" AutomationProperties.Name="Функция" Text="(x - 1.5)^2 - 2"/>
+              <TextBlock Name="FormulaError" IsVisible="False" Foreground="#FFB5A7" TextWrapping="Wrap" FontSize="12"/>
+              <TextBlock Text="sin, cos, sqrt, ln, exp, abs  ·  pi, e" Foreground="#9BB0A2" FontSize="12"/>
+            </StackPanel>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+              <StackPanel Spacing="5"><TextBlock Classes="label" Text="Начало · a"/><TextBox Name="LeftInput" AutomationProperties.Name="Начало интервала" Text="-2"/></StackPanel>
+              <StackPanel Grid.Column="1" Spacing="5"><TextBlock Classes="label" Text="Конец · b"/><TextBox Name="RightInput" AutomationProperties.Name="Конец интервала" Text="5"/></StackPanel>
+            </Grid>
+            <StackPanel Spacing="5">
+              <TextBlock Classes="label" Text="Точность по x · ε"/>
+              <TextBox Name="PrecisionInput" AutomationProperties.Name="Точность по x" Text="0.001"/>
+            </StackPanel>
+            <Border Height="1" Background="#344139" Margin="0,2"/>
+            <StackPanel Spacing="4">
+              <TextBlock Classes="label" Text="Метод поиска" Margin="0,0,0,2"/>
+              <RadioButton Name="GoldenMethod" Content="Золотое сечение" GroupName="Method" IsChecked="True"/>
+              <RadioButton Name="DichotomyMethod" Content="Дихотомия" GroupName="Method"/>
+            </StackPanel>
+            <TextBlock Name="InputError" Foreground="#FFB5A7" IsVisible="False" TextWrapping="Wrap" FontSize="13"/>
+            <Button Classes="run" Name="Calculate" IsDefault="True" HorizontalAlignment="Stretch">
+              <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center">
+                <PathIcon Width="15" Height="15" Data="M 6,3 L 20,12 L 6,21 Z" Foreground="#0B2C17"/>
+                <TextBlock Text="Найти минимум" Margin="0 5 0 0"/>
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+      <Grid Grid.Column="1" RowDefinitions="*,Auto" RowSpacing="14">
+        <Border Classes="card" Padding="20,18,20,12">
+          <Grid RowDefinitions="Auto,*" RowSpacing="12">
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Spacing="5">
+                <TextBlock Classes="heading" Text="График функции"/>
+                <TextBlock Name="PlotFormula" Classes="mono" Foreground="#A1B5A8" FontSize="13" TextTrimming="CharacterEllipsis"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top" Spacing="6" Margin="8,6,0,0">
+                <Ellipse Width="8" Height="8" Fill="#D3F9A9"/>
+                <TextBlock Text="Минимум" Classes="label" FontSize="12"/>
+              </StackPanel>
+            </Grid>
+            <Border Grid.Row="1" Background="#141D18" CornerRadius="10" ClipToBounds="True">
+              <local:FunctionChart Name="Chart"/>
+            </Border>
+          </Grid>
+        </Border>
+        <Border Grid.Row="1" Classes="card" Padding="20,15,20,17">
+          <StackPanel Spacing="12">
+            <TextBlock Text="Результат" Classes="heading"/>
+            <Grid ColumnDefinitions="*,1,*,1,0.65*" ColumnSpacing="12">
+              <StackPanel Spacing="4"><TextBlock Text="x минимума" Classes="label"/><TextBlock Name="ResultX" Classes="mono" Foreground="#AFEABC" FontSize="19" TextWrapping="Wrap"/></StackPanel>
+              <Border Grid.Column="1" Background="#35443B"/>
+              <StackPanel Grid.Column="2" Spacing="4"><TextBlock Text="f(x) минимума" Classes="label"/><TextBlock Name="ResultY" Classes="mono" FontSize="19" TextWrapping="Wrap"/></StackPanel>
+              <Border Grid.Column="3" Background="#35443B"/>
+              <StackPanel Grid.Column="4" Spacing="4"><TextBlock Text="Итерации" Classes="label"/><TextBlock Name="Steps" Classes="mono" FontSize="19"/></StackPanel>
+            </Grid>
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Grid>
+  </Grid>
+</Window>
